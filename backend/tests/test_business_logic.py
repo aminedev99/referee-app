@@ -321,7 +321,7 @@ def test_create_match_conflict_and_validations():
     )
     assert res1.status_code == 201
 
-    # Conflict within ±3h (e.g. 19:30 on same day): 409 with conflict message
+    # Conflict within 1h45 (e.g. 19:30 on same day): 409 with conflict message
     res_conflict = client.post(
         "/api/matches",
         headers=headers,

@@ -160,7 +160,7 @@ def check_referee_conflicts(
             continue
 
         diff_seconds = abs((target_dt - other_dt).total_seconds())
-        if diff_seconds <= 3 * 3600:
+        if diff_seconds < 105 * 60:
             ref_name = o.referee.name if o.referee else "Referee"
             raise HTTPException(
                 status_code=status.HTTP_409_CONFLICT,
